@@ -33,7 +33,10 @@ mod bindings {
             PluginError::PermissionDenied(permission) => format!("permission denied: {permission}"),
             PluginError::LimitExceeded(limit) => format!("the plugin's limit was hit: {limit}"),
             PluginError::InvalidManifest(failure) => {
-                format!("the manifest is wrong ({}): {}", failure.field, failure.reason)
+                format!(
+                    "the manifest is wrong ({}): {}",
+                    failure.field, failure.reason
+                )
             }
             PluginError::InvalidInput(failure) => {
                 format!("the input is wrong ({}): {}", failure.field, failure.reason)

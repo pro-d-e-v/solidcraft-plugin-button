@@ -82,7 +82,7 @@ pub fn outline(spec: &ButtonSpec) -> Option<Vec<[f64; 2]>> {
             Some(pts)
         }
         ButtonShape::Rectangle | ButtonShape::Square => {
-            Some(vec![[ -rx, -ry], [rx, -ry], [rx, ry], [-rx, ry]])
+            Some(vec![[-rx, -ry], [rx, -ry], [rx, ry], [-rx, ry]])
         }
         ButtonShape::Triangle => {
             let n = 3usize;
