@@ -4,7 +4,7 @@
 #[cfg_attr(not(target_arch = "wasm32"), allow(unused_imports))]
 use alloc::{format, string::String, string::ToString};
 use serde::Deserialize;
-use serde_json::{json, Value};
+use serde_json::Value;
 
 use crate::shapes::{ButtonShape, ButtonSpec};
 
