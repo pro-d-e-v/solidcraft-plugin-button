@@ -1,0 +1,26 @@
+{
+  "entry": "button",
+  "params": {
+    "shape": "rectangle",
+    "width": 20,
+    "length": 14,
+    "corners": 6,
+    "thickness": 2,
+    "hole_count": 2,
+    "hole_diameter": 2,
+    "hole_spacing": 5,
+    "name": "RectButton"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "shape": "rectangle",
+        "commands_run": 9,
+        "body": "RectButton"
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "entry": "button",
+  "params": {
+    "shape": "circle",
+    "width": 18,
+    "length": 18,
+    "corners": 6,
+    "thickness": 2,
+    "hole_count": 4,
+    "hole_diameter": 2.5,
+    "hole_spacing": 4,
+    "name": "Button"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "shape": "circle",
+        "commands_run": 11,
+        "body": "Button"
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}
