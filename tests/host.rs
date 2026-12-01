@@ -1,7 +1,7 @@
 //! Integration tests that run the built component on the real plugin host.
 
 use craft_plugin::{
-    parse_manifest, CommandSchema, Effect, FileGrant, HostError, PluginHost, Result,
+    parse_manifest, CommandSchema, Effect, FileGrant, PluginHost, Result,
 };
 use serde_json::{json, Value};
 

@@ -98,7 +98,7 @@ impl ButtonInput {
                 return Err("corners для polygon должен быть от 3 до 32".to_string());
             }
         }
-        let mut spec = ButtonSpec {
+        let spec = ButtonSpec {
             shape,
             width: w,
             length: l,
