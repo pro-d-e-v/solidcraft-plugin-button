@@ -1,8 +1,6 @@
 //! Integration tests that run the built component on the real plugin host.
 
-use craft_plugin::{
-    parse_manifest, CommandSchema, Effect, FileGrant, PluginHost, Result,
-};
+use craft_plugin::{parse_manifest, CommandSchema, Effect, FileGrant, PluginHost, Result};
 use serde_json::{json, Value};
 
 const COMMANDS: &[&str] = &[
@@ -51,10 +49,20 @@ impl PluginHost for StubHost {
         Ok(json!({}))
     }
 
-    fn begin_transaction(&mut self) -> Result<()> { Ok(()) }
-    fn commit_transaction(&mut self) -> Result<()> { self.committed = true; Ok(()) }
-    fn rollback_transaction(&mut self) -> Result<()> { self.rolled_back = true; Ok(()) }
-    fn granted_folders(&self) -> Vec<FileGrant> { Vec::new() }
+    fn begin_transaction(&mut self) -> Result<()> {
+        Ok(())
+    }
+    fn commit_transaction(&mut self) -> Result<()> {
+        self.committed = true;
+        Ok(())
+    }
+    fn rollback_transaction(&mut self) -> Result<()> {
+        self.rolled_back = true;
+        Ok(())
+    }
+    fn granted_folders(&self) -> Vec<FileGrant> {
+        Vec::new()
+    }
     fn log(&mut self, _message: &str) {}
     fn progress(&mut self, _fraction: f32, _message: &str) {}
 }
@@ -100,7 +108,10 @@ fn the_merged_host_accepts_the_static_manifest() {
     assert_eq!(runtime.entries[0].name, "button");
     assert_eq!(runtime.entries[0].effect, Effect::Edit);
     for command in COMMANDS {
-        assert!(runtime.commands.contains(*command), "{command} not declared");
+        assert!(
+            runtime.commands.contains(*command),
+            "{command} not declared"
+        );
     }
 }
 

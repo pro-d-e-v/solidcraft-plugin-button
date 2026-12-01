@@ -124,7 +124,7 @@ pub fn hole_centers(spec: &ButtonSpec) -> Vec<[f64; 2]> {
         return vec![[0.0, 0.0]];
     }
     if n == 2 {
-        return vec![[ -spec.hole_spacing, 0.0], [spec.hole_spacing, 0.0]];
+        return vec![[-spec.hole_spacing, 0.0], [spec.hole_spacing, 0.0]];
     }
     let mut pts = Vec::with_capacity(n as usize);
     for i in 0..n {
