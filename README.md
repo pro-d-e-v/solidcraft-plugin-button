@@ -1,5 +1,7 @@
 # solidcraft-plugin-button
 
+![Button in the SolidCraft editor](docs/button-preview.png)
+
 A [SolidCraft](https://github.com/tangency-labs/solidcraft) plugin that creates a
 parametric button at the origin of a design.
 
