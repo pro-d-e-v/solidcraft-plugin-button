@@ -71,19 +71,19 @@ impl ButtonInput {
         let shape = ButtonShape::parse(&self.shape)?;
         let name = self.name.trim().to_string();
         if name.is_empty() || name.chars().count() > 64 {
-            return Err("??? ?????? ???? ?? 1 ?? 64 ????????".to_string());
+            return Err("имя должно быть от 1 до 64 символов".to_string());
         }
         if !self.width.is_finite() || self.width < 4.0 || self.width > 200.0 {
-            return Err("width ?????? ???? ?? 4 ?? 200 ??".to_string());
+            return Err("width должен быть от 4 до 200 мм".to_string());
         }
         if !self.length.is_finite() || self.length < 4.0 || self.length > 200.0 {
-            return Err("length ?????? ???? ?? 4 ?? 200 ??".to_string());
+            return Err("length должен быть от 4 до 200 мм".to_string());
         }
         if !self.thickness.is_finite() || self.thickness < 0.5 || self.thickness > 30.0 {
-            return Err("thickness ?????? ???? ?? 0.5 ?? 30 ??".to_string());
+            return Err("thickness должен быть от 0.5 до 30 мм".to_string());
         }
         if self.hole_count > 12 {
-            return Err("hole_count ?????? ???? ?? 0 ?? 12".to_string());
+            return Err("hole_count должен быть от 0 до 12".to_string());
         }
         let (w, l) = match shape {
             ButtonShape::Circle
@@ -94,11 +94,11 @@ impl ButtonInput {
             ButtonShape::Oval | ButtonShape::Rectangle => (self.width, self.length),
         };
         if w <= 0.0 || l <= 0.0 {
-            return Err("??????? ?????? ???? ??????????????".to_string());
+            return Err("размеры должны быть положительными".to_string());
         }
         if let ButtonShape::Polygon = shape {
             if self.corners < 3 || self.corners > 32 {
-                return Err("corners ??? polygon ?????? ???? ?? 3 ?? 32".to_string());
+                return Err("corners для polygon должен быть от 3 до 32".to_string());
             }
         }
         let spec = ButtonSpec {
@@ -117,13 +117,13 @@ impl ButtonInput {
                 || spec.hole_diameter < 0.5
                 || spec.hole_diameter > 20.0
             {
-                return Err("hole_diameter ?????? ???? ?? 0.5 ?? 20 ??".to_string());
+                return Err("hole_diameter должен быть от 0.5 до 20 мм".to_string());
             }
             if !spec.hole_spacing.is_finite()
                 || spec.hole_spacing < 1.0
                 || spec.hole_spacing > 100.0
             {
-                return Err("hole_spacing ?????? ???? ?? 1 ?? 100 ??".to_string());
+                return Err("hole_spacing должен быть от 1 до 100 мм".to_string());
             }
             let margin = 0.8_f64;
             for c in crate::shapes::hole_centers(&spec) {
@@ -157,7 +157,7 @@ impl ButtonInput {
                 };
                 if !ok {
                     return Err(
-                        "????????? ??????? ?? ???? ???????? ??? ??????? ?????? ? ????".to_string(),
+                        "отверстия выходят за край пуговицы или слишком близко к нему".to_string(),
                     );
                 }
             }
