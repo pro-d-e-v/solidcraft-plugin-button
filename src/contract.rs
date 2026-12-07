@@ -166,9 +166,7 @@ fn holes_fit(spec: &ButtonSpec, spacing: f64) -> bool {
             ButtonShape::Oval => {
                 let rx = probe.width / 2.0 - margin - hr;
                 let ry = probe.length / 2.0 - margin - hr;
-                rx > 0.0
-                    && ry > 0.0
-                    && (c[0] * c[0]) / (rx * rx) + (c[1] * c[1]) / (ry * ry) <= 1.0
+                rx > 0.0 && ry > 0.0 && (c[0] * c[0]) / (rx * rx) + (c[1] * c[1]) / (ry * ry) <= 1.0
             }
             ButtonShape::Rectangle | ButtonShape::Square => {
                 c[0].abs() + hr <= probe.width / 2.0 - margin
