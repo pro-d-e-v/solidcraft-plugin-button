@@ -13,8 +13,9 @@ undoable/journaled and the design opens without the plugin installed.
 
 ## Status
 
-Built for SolidCraft 0.49.1 plugin host (phase 1, `commands@0.1`). Install the
-release zip and open **Plugins › Создать пуговицу…** or the **Model** tab. The
+Built for SolidCraft 0.53.0 plugin host (phase 1, `commands@0.1`); checked with
+`solidcraft-cli 0.53.0` (`plugin check`: no problems, `plugin test`: 2 passed).
+Install the release zip and open **Plugins › Создать пуговицу…** or the **Model** tab. The
 `length` field is shown for oval/rectangle; `corners` is shown for polygon;
 hole fields are shown when `hole_count > 0`.
 
@@ -45,7 +46,7 @@ hole fields are shown when `hole_count > 0`.
 
 3. Restart SolidCraft if unpacked by hand.
 
-One-line GitHub install is not available in SolidCraft 0.49.1 yet.
+One-line GitHub install is not available in SolidCraft 0.53.0 yet.
 
 ## Build
 
