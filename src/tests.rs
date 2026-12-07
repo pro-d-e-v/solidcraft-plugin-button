@@ -118,3 +118,36 @@ fn validation_accepts_defaults() {
     };
     assert!(input.validate().is_ok());
 }
+
+#[test]
+fn triangle_error_suggests_a_fitting_spacing() {
+    let input = ButtonInput {
+        shape: "triangle".to_string(),
+        width: 18.0,
+        length: 18.0,
+        corners: 6,
+        thickness: 2.0,
+        hole_count: 4,
+        hole_diameter: 2.5,
+        hole_spacing: 5.0,
+        name: "Button".to_string(),
+    };
+    let message = input.validate().unwrap_err();
+    assert!(message.contains("2.4"), "{message}");
+}
+
+#[test]
+fn triangle_accepts_the_suggested_spacing() {
+    let input = ButtonInput {
+        shape: "triangle".to_string(),
+        width: 18.0,
+        length: 18.0,
+        corners: 6,
+        thickness: 2.0,
+        hole_count: 4,
+        hole_diameter: 2.5,
+        hole_spacing: 2.4,
+        name: "Button".to_string(),
+    };
+    assert!(input.validate().is_ok());
+}

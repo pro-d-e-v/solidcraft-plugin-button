@@ -125,43 +125,65 @@ impl ButtonInput {
             {
                 return Err("hole_spacing должен быть от 1 до 100 мм".to_string());
             }
-            let margin = 0.8_f64;
-            for c in crate::shapes::hole_centers(&spec) {
-                let hr = spec.hole_diameter / 2.0;
-                let ok = match spec.shape {
-                    ButtonShape::Circle => {
-                        (c[0] * c[0] + c[1] * c[1]).sqrt() + hr <= spec.width / 2.0 - margin
+            if !holes_fit(&spec, spec.hole_spacing) {
+                let mut lo = 1.0_f64;
+                let mut hi = spec.hole_spacing;
+                if holes_fit(&spec, lo) {
+                    for _ in 0..40 {
+                        let mid = (lo + hi) / 2.0;
+                        if holes_fit(&spec, mid) {
+                            lo = mid;
+                        } else {
+                            hi = mid;
+                        }
                     }
-                    ButtonShape::Oval => {
-                        let rx = spec.width / 2.0 - margin - hr;
-                        let ry = spec.length / 2.0 - margin - hr;
-                        rx > 0.0
-                            && ry > 0.0
-                            && (c[0] * c[0]) / (rx * rx) + (c[1] * c[1]) / (ry * ry) <= 1.0
-                    }
-                    ButtonShape::Rectangle | ButtonShape::Square => {
-                        c[0].abs() + hr <= spec.width / 2.0 - margin
-                            && c[1].abs() + hr <= spec.length / 2.0 - margin
-                    }
-                    ButtonShape::Triangle | ButtonShape::Hexagon | ButtonShape::Polygon => {
-                        // Conservative: use inscribed circle of regular polygon on min radius.
-                        let r = spec.width.min(spec.length) / 2.0;
-                        let n = match spec.shape {
-                            ButtonShape::Triangle => 3.0,
-                            ButtonShape::Hexagon => 6.0,
-                            _ => spec.corners as f64,
-                        };
-                        let inscribed = r * (core::f64::consts::PI / n).cos();
-                        (c[0] * c[0] + c[1] * c[1]).sqrt() + hr <= inscribed - margin
-                    }
-                };
-                if !ok {
-                    return Err(
-                        "отверстия выходят за край пуговицы или слишком близко к нему".to_string(),
-                    );
+                    let max = ((lo - 0.05) * 10.0).round() / 10.0;
+                    return Err(format!(
+                        "отверстия выходят за край пуговицы: уменьшите «Расстояние от центра» до {max:.1} мм или число отверстий"
+                    ));
                 }
+                return Err(
+                    "отверстия не помещаются даже при минимальном расстоянии от центра: уменьшите диаметр или число отверстий".to_string(),
+                );
             }
         }
         Ok(spec)
     }
+}
+
+/// The same edge-distance check the validator applies, for a candidate spacing.
+fn holes_fit(spec: &ButtonSpec, spacing: f64) -> bool {
+    let mut probe = spec.clone();
+    probe.hole_spacing = spacing;
+    let margin = 0.8_f64;
+    let hr = probe.hole_diameter / 2.0;
+    crate::shapes::hole_centers(&probe)
+        .into_iter()
+        .all(|c| match probe.shape {
+            ButtonShape::Circle => {
+                (c[0] * c[0] + c[1] * c[1]).sqrt() + hr <= probe.width / 2.0 - margin
+            }
+            ButtonShape::Oval => {
+                let rx = probe.width / 2.0 - margin - hr;
+                let ry = probe.length / 2.0 - margin - hr;
+                rx > 0.0
+                    && ry > 0.0
+                    && (c[0] * c[0]) / (rx * rx) + (c[1] * c[1]) / (ry * ry) <= 1.0
+            }
+            ButtonShape::Rectangle | ButtonShape::Square => {
+                c[0].abs() + hr <= probe.width / 2.0 - margin
+                    && c[1].abs() + hr <= probe.length / 2.0 - margin
+            }
+            ButtonShape::Triangle | ButtonShape::Hexagon | ButtonShape::Polygon => {
+                // Conservative: use inscribed circle of regular polygon on min radius.
+                let r = probe.width.min(probe.length) / 2.0;
+                let n = match probe.shape {
+                    ButtonShape::Triangle => 3.0,
+                    ButtonShape::Hexagon => 6.0,
+                    _ => probe.corners as f64,
+                };
+                let inscribed = r * (core::f64::consts::PI / n).cos();
+                (c[0] * c[0] + c[1] * c[1]).sqrt() + hr <= inscribed - margin
+            }
+        })
 }
