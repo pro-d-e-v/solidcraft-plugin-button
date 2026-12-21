@@ -1,7 +1,7 @@
 {
   "id": "button-generator",
   "name": "Генератор пуговиц",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Создаёт параметрическую пуговицу в начале координат: круг, овал, прямоугольник, многоугольник и другие формы, с настраиваемыми отверстиями.",
   "capabilities": ["commands@0.1"],
   "runtime": {
@@ -16,6 +16,7 @@
         ],
         "input_schema": {
           "type": "object",
+          "x-solidcraft-icon": "icons/button.svg",
           "required": ["shape", "width", "length", "corners", "thickness", "hole_count", "hole_diameter", "hole_spacing", "name"],
           "properties": {
             "shape": { "type": "string", "default": "circle", "enum": ["circle", "oval", "rectangle", "square", "triangle", "hexagon", "polygon"], "title": "Форма", "description": "Форма пуговицы." },

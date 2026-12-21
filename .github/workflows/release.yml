@@ -27,6 +27,7 @@ jobs:
         run: |
           mkdir -p stage/button-generator
           cp plugin.json README.md LICENSE stage/button-generator/
+          cp -r icons stage/button-generator/
           wasm-tools component new \
             target/wasm32-unknown-unknown/release/solidcraft_plugin_button.wasm \
             -o stage/button-generator/button-generator.wasm
